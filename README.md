@@ -1,5 +1,4 @@
-<!-- [![hacs_badge](https://img.shields.io/badge/HACS-Default-41BDF5.svg?style=for-the-badge)](https://github.com/hacs/integration) -->
-[![hacs_badge](https://img.shields.io/badge/HACS-Custom-41BDF5.svg?style=for-the-badge)](https://github.com/hacs/integration)
+[![Home Assistant Marketplace](https://img.shields.io/badge/Home%20Assistant-Marketplace-41BDF5.svg?style=for-the-badge)](https://www.home-assistant.io/integrations/marketplace/)
 
 <p align="center">
   <img src="img/hass-environment-variable-icon.png" />
@@ -16,8 +15,10 @@ This integration is __useless__ for Home Assistant Docker image and Core install
 <u>__Variables that are set with this integration won't be available for automations.__</u>
 
 - [Environment variable for Home Assistant](#environment-variable-for-home-assistant)
-  - [1. INSTALL WITH HACS](#1-install-with-hacs)
-  - [2. INSTALL WITHOUT HACS](#2-install-without-hacs)
+  - [1. INSTALL WITH MARKETPLACE OR HACS](#1-install-with-marketplace-or-hacs)
+    - [Marketplace (Home Assistant 2026.11 and later)](#marketplace-home-assistant-202611-and-later)
+    - [HACS (Home Assistant versions before 2026.11)](#hacs-home-assistant-versions-before-202611)
+  - [2. MANUAL INSTALLATION](#2-manual-installation)
     - [2.1. HAOS - Home Assistant Operating System](#21-haos---home-assistant-operating-system)
     - [2.2. Docker and Core](#22-docker-and-core)
   - [3. CONFIGURATION](#3-configuration)
@@ -27,35 +28,29 @@ This integration is __useless__ for Home Assistant Docker image and Core install
   - [7. KNOWN ISSUES](#7-known-issues)
 
 
-## 1. INSTALL WITH HACS
+## 1. INSTALL WITH MARKETPLACE OR HACS
 
-<!--
-* [Install HACS](https://hacs.xyz/docs/use/) if not already done.
-* Then, go to your Home Assistant,
-    * -> HACS
-    * -> Search for "Environment Variable"
-    * -> Click the three-dots menu in line with _Environment Variable_, then click _Download_
--->
+### Marketplace (Home Assistant 2026.11 and later)
 
+The built-in [Marketplace](https://www.home-assistant.io/integrations/marketplace/) replaces HACS starting with Home Assistant 2026.11. If you already installed _Environment Variable_ through HACS, [the Marketplace migrates it automatically](https://www.home-assistant.io/integrations/marketplace/#coming-from-hacs) after you upgrade. You do not need to reinstall it.
 
-_Environment Variable_ integration may not be available yet from HACS interface, install _Environment Variable_ by adding this Github repository to HACS custom repositories:
+1. As an administrator, go to **Settings** > **Marketplace** and search for **Environment Variable**.
+2. If it is not listed, select **Add from link** and enter `https://github.com/Athozs/hass-environment-variable`. Connect GitHub if prompted. Select **Add**, choosing **Integration** if asked for the type.
+3. Open **Environment Variable**, select **Install**, and confirm.
+4. Follow [Configuration](#3-configuration) to add your variables to `configuration.yaml` and restart Home Assistant. This integration is configured in YAML, not through the UI.
 
-* [Install HACS](https://hacs.xyz/docs/use/) if not already done.
-* Then, go to your Home Assistant,
-    * -> HACS
-    * -> Click the three-dots menu in top-right corner
-    * -> Custom repositories
-    * -> Fill in
-      - Repository: https://github.com/Athozs/hass-environment-variable.git
-      - Type: Integration
-    * -> Click Add
+### HACS (Home Assistant versions before 2026.11)
 
-<!-- ![](img/hacs-custom-repo.jpg) ![](img/hacs-repo-box.png) -->
+1. [Install HACS](https://www.hacs.xyz/docs/use/download/download/) if you do not already have it.
+2. Open **HACS** and search for **Environment Variable**.
+3. If it is not listed, open the three-dot menu in the upper-right corner and select **Custom repositories**. Enter `https://github.com/Athozs/hass-environment-variable`, select **Integration** as the type, and select **Add**.
+4. Open **Environment Variable** in HACS and select **Download**.
+5. Follow [Configuration](#3-configuration) to add your variables to `configuration.yaml` and restart Home Assistant.
 
 <img src="img/hacs-custom-repo.jpg" alt="hacs-custom-repo" height="200" style="margin:10px"/> <img src="img/hacs-repo-box.png" alt="hacs-repo-box" height="200" style="margin:10px"/>
 
 
-## 2. INSTALL WITHOUT HACS
+## 2. MANUAL INSTALLATION
 
 ### 2.1. HAOS - Home Assistant Operating System
 
@@ -140,13 +135,7 @@ For now, _Environment Variable_ won't be visible in Home Assistant integrations 
 
 ## 5. UNINSTALL
 
-1. Delete _Environment Variable_ from custom components:
-
-```shell
-rm -r config/custom_components/environment_variable
-```
-
-2. Remove `environment_variable:` config key from `configuration.yaml`:
+1. Remove the `environment_variable:` block from `configuration.yaml`:
 
 ```yaml
 # configuration.yaml
@@ -157,6 +146,10 @@ default_config:
 # ...
 ```
 
+2. Remove _Environment Variable_ using the method that manages it:
+   - **Marketplace:** Open **Settings** > **Marketplace**, select **Environment Variable**, then choose **Uninstall** from the three-dot menu and confirm.
+   - **HACS (before 2026.11):** Open **Environment Variable** in HACS and remove it there.
+   - **Manual:** Delete the `environment_variable` directory from `config/custom_components/`.
 3. Restart Home Assistant.
 
 
